@@ -1,0 +1,13 @@
+# Local master / unused source assets — NOT needed for the live site.
+# Keeps deploys lean (~10 MB smaller). The live page only uses the optimized
+# butterflies.mp4, hero-poster.webp, og-cover.jpg, favicon.svg, and projects/.
+assets/butterflies-4k-master.mp4
+assets/hero-landscape.png
+assets/opt2-golden.png
+
+# Local dev / editor config (not needed for the live site)
+.claude/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db

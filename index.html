@@ -141,6 +141,12 @@
     .project.is-revealed .project__media { opacity: 1; transform: scale(1); }
     .project__body { position: relative; z-index: 2; }
 
+    /* Clickable project cards */
+    a.project { text-decoration: none; cursor: pointer; }
+    .project__view { margin-top: 24px; display: inline-flex; align-items: center; gap: 7px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; transition: opacity 0.25s ease, gap 0.25s ease; }
+    .project:hover .project__view { opacity: 1; gap: 12px; }
+    .project__view svg { width: 13px; height: 13px; flex: none; }
+
     .project__num { font-size: 12px; opacity: 0.45; letter-spacing: 0.1em; }
     .project h3 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 26px; margin: 14px 0 12px; letter-spacing: -0.01em; }
     .project p { font-size: 13.5px; line-height: 1.7; opacity: 0.82; max-width: 44ch; }
@@ -248,7 +254,7 @@
         <div class="section__eyebrow reveal">Selected work</div>
         <h2 class="section__title reveal">Things I've built &amp; Worked On.</h2>
         <div class="projects">
-          <article class="project reveal">
+          <a class="project reveal" href="https://github.com/GabrielGH04/L-sly" target="_blank" rel="noopener">
             <div class="project__media">
               <img src="assets/projects/lasly.jpg" alt="" loading="lazy" onerror="this.remove()">
               <img src="assets/projects/lasly-1.jpg" alt="" loading="lazy" onerror="this.remove()">
@@ -260,9 +266,10 @@
               <h3>Library system: Läsly</h3>
               <p>A responsive web application spanning database schema design, and a polished front end — the full path from data model to last pixel.</p>
               <div class="project__tags"><span class="tag">Bcrypt.js</span><span class="tag">Node</span><span class="tag">PostgreSQL</span><span class="tag">EJS</span><span class="tag">Express.js</span><span class="tag">Bootstrap</span></div>
+              <span class="project__view">View code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span>
             </div>
-          </article>
-          <article class="project reveal">
+          </a>
+          <a class="project reveal" href="https://github.com/GabrielGH04/HackTrackit-CMPE232" target="_blank" rel="noopener">
             <div class="project__media">
               <img src="assets/projects/hacktrackit.jpg" alt="" loading="lazy" onerror="this.remove()">
               <img src="assets/projects/hacktrackit-1.jpg" alt="" loading="lazy" onerror="this.remove()">
@@ -274,9 +281,10 @@
               <h3>HackTrackit</h3>
               <p>HackTrackit is a desktop-based Hackathon Management System built with C# WinForms and Entity Framework 6.The system manages the full lifecycle of a hackathon — from event creation and team registration to project submission, evaluation, and winner declaration.</p>
               <div class="project__tags"><span class="tag">C#</span><span class="tag">MSSQL</span><span class="tag">WinForms</span><span class="tag">Entity Framework</span></div>
+              <span class="project__view">View code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span>
             </div>
-          </article>
-          <article class="project reveal">
+          </a>
+          <a class="project reveal" href="https://mc-flavors02052026.my.canva.site/m-c-flavors-prototype" target="_blank" rel="noopener">
             <div class="project__media">
               <img src="assets/projects/mc-flavors.jpg" alt="" loading="lazy" onerror="this.remove()">
               <img src="assets/projects/mc-flavors-1.jpg" alt="" loading="lazy" onerror="this.remove()">
@@ -288,8 +296,9 @@
               <h3>UI Design: M.C. Flavors</h3>
               <p>A modern, responsive website design for a fictional community sharing web platform where users can discover and share food experiences.</p>
               <div class="project__tags"><span class="tag">UI Design</span><span class="tag">Requirements</span><span class="tag">Claude Design</span><span class="tag">Figma</span></div>
+              <span class="project__view">View prototype <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span>
             </div>
-          </article>
+          </a>
           <article class="project reveal">
             <div class="project__media">
               <img src="assets/projects/coming-soon.jpg" alt="" loading="lazy" onerror="this.remove()">

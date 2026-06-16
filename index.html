@@ -190,8 +190,18 @@
   <!-- One living background for the whole page (decorative) -->
   <div class="bg-stage" aria-hidden="true">
     <div class="bg-stage__media" id="bgMedia">
-      <video src="assets/butterflies.mp4" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.webp"></video>
+      <video id="bgVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.webp"></video>
     </div>
+    <script>
+      // Pick the right background source BEFORE it loads: 4K for large screens
+      // (desktops/laptops), lighter 2K for phones/tablets so it loads fast on
+      // cellular and decodes everywhere. Runs inline to avoid a double download.
+      (function () {
+        var v = document.getElementById('bgVideo');
+        var big = window.matchMedia('(min-width: 1025px)').matches;
+        v.src = big ? 'assets/butterflies.mp4' : 'assets/butterflies-mobile.mp4';
+      })();
+    </script>
     <div class="bg-stage__scrim"></div>
   </div>
 
@@ -387,6 +397,18 @@
     }, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     onScroll();
+
+    // Background video: if autoplay was blocked (e.g. iPhone Low Power Mode),
+    // start it on the first user interaction so it never stays frozen.
+    (function () {
+      var bg = document.getElementById('bgVideo');
+      if (!bg) return;
+      var tryPlay = function () { var pr = bg.play(); if (pr && pr.catch) pr.catch(function () {}); };
+      tryPlay();
+      ['touchstart', 'pointerdown', 'click', 'scroll', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, tryPlay, { once: true, passive: true });
+      });
+    })();
 
     // Project image reveal — only after hovering for more than 1 second.
     // If a card has multiple <img> slides, they auto-cycle (crossfade) every
